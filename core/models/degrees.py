@@ -1,7 +1,7 @@
-from django.db import models
+﻿from django.db import models
 import uuid
 
-class Degrees(models.Model):
+class Degree(models.Model):
     degree_id = models.AutoField(primary_key=True)
     external_id = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
     description = models.CharField(max_length=100, unique=True)
