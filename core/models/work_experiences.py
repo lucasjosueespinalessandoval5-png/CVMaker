@@ -1,7 +1,7 @@
 from django.db import models
 from django.conf import settings
 
-class WorkExperiences(models.Model):
+class WorkExperience(models.Model):
     work_experience_id = models.AutoField(primary_key=True)
     enterprise_name = models.CharField(max_length=255)
     start_date = models.DateField()
@@ -12,3 +12,4 @@ class WorkExperiences(models.Model):
 
     class Meta:
         db_table = 'work_experiences'
+        

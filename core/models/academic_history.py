@@ -1,4 +1,4 @@
-from django.db import models
+﻿from django.db import models
 from django.conf import settings
 import uuid
 
@@ -9,7 +9,7 @@ class AcademicHistory(models.Model):
     start_date = models.DateField()
     end_date = models.DateField(null=True, blank=True)
     
-    degree_id = models.ForeignKey('Degrees', on_delete=models.CASCADE)
+    degree_id = models.ForeignKey('Degree', on_delete=models.CASCADE)
     academic_field_id = models.ForeignKey('AcademicField', on_delete=models.CASCADE)
     user_id = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
 
