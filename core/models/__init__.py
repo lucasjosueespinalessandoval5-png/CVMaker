@@ -7,3 +7,4 @@ from .user_language import UserLanguage
 from .user_skill import UserSkill
 from .work_experiences import WorkExperience
 from .skill import Skill
+from .user_profile import UserProfile
