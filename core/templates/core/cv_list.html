@@ -1,0 +1,63 @@
+
+{% extends 'core/base.html' %}
+
+{% block title %}Listado de CVs{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h2 class="mb-4">
+        <i class="fas fa-file-alt me-2"></i>Hojas de Vida Registradas
+        <span class="badge bg-primary ms-2">{{ total_cvs }}</span>
+    </h2>
+
+    <div class="row">
+        {% for user_obj in users %}
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card-cv h-100">
+                <div class="card-body p-4">
+                    <div class="text-center mb-3">
+                        <i class="fas fa-user-circle fa-3x text-primary"></i>
+                    </div>
+                    <h5 class="card-title text-center">{{ user_obj.get_full_name }}</h5>
+                    <p class="text-muted text-center small">
+                        <i class="fas fa-envelope"></i> {{ user_obj.email }}
+                    </p>
+                    <div class="text-center mt-3">
+                        <a href="{% url 'core:cv_detail' user_obj.id %}" class="btn btn-cv-primary btn-sm">
+                            <i class="fas fa-eye"></i> Ver CV
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info text-center">
+                <i class="fas fa-info-circle"></i> No hay CVs registrados aún.
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Paginación -->
+    {% if is_paginated %}
+    <nav class="mt-4">
+        <ul class="pagination justify-content-center">
+            {% if page_obj.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Anterior</a>
+            </li>
+            {% endif %}
+            <li class="page-item active">
+                <span class="page-link">Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+            </li>
+            {% if page_obj.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.next_page_number }}">Siguiente</a>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,3 +1,13 @@
+from django.contrib.auth.models import User 
+from .models.user_profile import UserProfile
+from django.shortcuts import render, redirect
+from django.contrib.auth import login
+from django.contrib import messages
+from django.views.generic import TemplateView, DetailView, ListView, UpdateView
+from formtools.wizard.views import SessionWizardView
+from django.contrib.auth.mixins import LoginRequiredMixin
+from .forms import PersonalInfoForm, AcademicHistoryForm, WorkExperienceForm, SkillsForm, LanguagesForm, UserProfileForm, UserRegistrationForm
+from django.urls import reverse_lazy
 def register(request):
     """Vista de registro de usuario"""
     if request.method == 'POST':
@@ -213,3 +223,7 @@ class ProfileView(LoginRequiredMixin, UpdateView):
     def form_valid(self, form):
         messages.success(self.request, 'Perfil actualizado correctamente')
         return super().form_valid(form)
+from django.contrib.auth.views import LoginView
+
+class CustomLoginView(LoginView):
+    template_name = 'registration/login.html'

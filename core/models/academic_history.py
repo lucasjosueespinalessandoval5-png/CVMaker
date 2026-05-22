@@ -6,6 +6,7 @@ class AcademicHistory(models.Model):
     academic_history_id = models.AutoField(primary_key=True)
     external_id = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
     institution_name = models.CharField(max_length=255)
+    specialty = models.CharField(max_length=255, null=True, blank=True)
     start_date = models.DateField()
     end_date = models.DateField(null=True, blank=True)
     

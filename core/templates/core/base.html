@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CVMaker</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/"><i class="fas fa-file-alt"></i> CVMaker</a>
+            <div>
+                {% if user.is_authenticated %}
+                    <a href="/" class="text-white me-3"><i class="fas fa-home"></i> Inicio</a>
+                    <a href="/cv/new" class="text-white me-3"><i class="fas fa-plus"></i> Nuevo CV</a>
+                    <a href="/cv/list" class="text-white me-3"><i class="fas fa-list"></i> Ver CVs</a>
+                    <a href="/profile" class="text-white me-3"><i class="fas fa-user"></i> Mi Perfil</a>
+                    <a href="/logout" class="text-white"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a>
+                {% else %}
+                    <a href="/" class="text-white me-3"><i class="fas fa-home"></i> Inicio</a>
+                    <a href="/login" class="text-white me-3"><i class="fas fa-sign-in-alt"></i> Iniciar Sesión</a>
+                    <a href="/register" class="text-white"><i class="fas fa-user-plus"></i> Registrarse</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="text-center py-3 mt-5 bg-light">
+        <p class="mb-0">© 2026 CVMaker - Generador de Hojas de Vida</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
